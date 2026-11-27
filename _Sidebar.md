@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+**[Updates](Updates)**
+
 **Using Hunch**
 - [Getting Started](Getting-Started)
 - [Suggestions](Suggestions)
