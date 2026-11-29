@@ -1,5 +1,18 @@
 What changed in each version of Hunch, newest first.
 
+## 1.0.2 (2026-11-29)
+
+- Quick replies answer in the newest message's language, and Chinese replies follow your input method (Traditional when unsure).
+- Quick replies no longer repeat the message or talk about the task, and in group chats they answer the newest speaker.
+- Inline quick replies stay on one line; a long one is cut short with … or left out.
+- Suggestions and replies no longer start with a "Me:" or "Them:" label copied from the screen.
+- Faster suggestions in busy windows: screen text stays the same when nothing really changed, so less has to be read again.
+- In chats, each speaker is named once per turn, and lines an app keeps showing next to the text box (a model picker, "… has notifications silenced") are learned and left out. Review or delete them in Settings → Personalization → Learned data.
+- New option: Dynamic length (General) picks each suggestion's length from how sure Hunch is.
+- App categories: a built-in Terminals category, and apps Hunch lists by itself start with its features off.
+- New installs read up to 500 tokens of screen text, for quicker first suggestions.
+- Diagnostic console: save or record logs to disk.
+
 ## 1.0.1 (2026-11-27)
 
 - Suggestions stop at the text field's right edge on a whole word; the rest shows once your typing wraps to the next line.
