@@ -2,6 +2,7 @@ What changed in each version of Hunch, newest first.
 
 ## 1.0.2 (2026-11-29)
 
+- The welcome tour starts with a choice: Quick Start downloads the recommended models and sets Hunch up in three short steps; Custom Setup keeps the full tour.
 - Quick replies answer in the newest message's language, and Chinese replies follow your input method (Traditional when unsure).
 - Quick replies no longer repeat the message or talk about the task, and in group chats they answer the newest speaker.
 - Inline quick replies stay on one line; a long one is cut short with … or left out.
