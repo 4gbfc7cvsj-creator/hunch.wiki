@@ -1,5 +1,15 @@
 What changed in each version of Hunch, newest first.
 
+## 1.0.3 (2026-11-29)
+
+- Check for Updates in the menu bar and in Settings → General. An optional daily check (off by default) tells you when a new version is out.
+- Apps & Sites shows an icon grid with categories as folders (switch back to the list any time). Website icons are fetched only when you ask.
+- Appearance → Effects is a grid of tiles; each tile's name plays its effect.
+- A first word that doesn't fit before the text box's edge now shows whole on a chip instead of cut off.
+- Quick Start's last page shows the keys for accepting suggestions and starting dictation.
+- Learned interface lines: a line is learned only when it stays put while the messages above it change, so your own sign-offs aren't.
+- Fixes: reopening the welcome tour starts at the Quick Start / Custom Setup choice; apps removed before an update keep your general settings; screen text no longer keeps stale numbers; stricter website addresses; Record to Disk stops at 50 MB.
+
 ## 1.0.2 (2026-11-29)
 
 - The welcome tour starts with a choice: Quick Start downloads the recommended models and sets Hunch up in three short steps; Custom Setup keeps the full tour.
