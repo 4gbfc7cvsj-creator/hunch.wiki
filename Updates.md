@@ -1,5 +1,14 @@
 What changed in each version of Hunch, newest first.
 
+## 1.0.4 (2026-11-30)
+
+- "Start suggesting after" has a new **Auto** setting, the default for new installs: past the first word, Hunch's own confidence decides, and the first words of a line need a surer guess, so early suggestions show less often but are right more often.
+- Quick replies first check whether anything on screen is actually waiting for a reply, and no longer offer back a copy of an earlier message.
+- Quick replies read Chinese on screen (simplified and traditional), so they answer in the right language.
+- Dynamic length suggests at least two words.
+- Models: delete a model to the Trash with a swipe, right-click or the Delete key; the Dynamic Power pickers offer models you haven't downloaded yet.
+- Fixes: a suggestion stops at the text box's edge when the caret sits on it; the Fade in and Materialize previews animate again; Apps & Sites tiles show one focus ring and the settings sheet grows with the window; Quick Start's Open at login switch lines up with the card.
+
 ## 1.0.3 (2026-11-29)
 
 - Check for Updates in the menu bar and in Settings → General. An optional daily check (off by default) tells you when a new version is out.
