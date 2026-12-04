@@ -8,8 +8,9 @@ What changed in each version of Hunch, newest first.
 - **Google Docs in Chrome** gets inline suggestions (turn on Docs' braille support); Gmail's Smart Compose stays out of the way, and Sheets stays quiet while you type a formula.
 - New apps start with Hunch on, with a one-time chip to turn things off (one per browser, not per site).
 - Strong autocorrect keeps fixing while a misspelled word is left, shows it as one correction, and never adds brackets or quotes.
+- **Fix quotes** (Autocorrect → Customizations, off by default): text inside quotation marks stays exactly as you typed it. Turn it on, in general or per app, site and category, to correct quoted words too.
 - Settings: tidier Suggestions and Dictation panes, collapsible Apps & Sites, and a **What's new** sheet the first time Settings opens after an update.
-- Fixes: quick replies no longer offer a copied sender header, avatar initials or timestamp; floating cards hide when you leave the text box.
+- Fixes: quick replies no longer offer a copied sender header, avatar initials or timestamp; floating cards hide when you leave the text box; Strong's corrections are dropped less often in slower apps, and Strong no longer rereads a word you put back.
 
 ## 1.0.4 (2026-11-30)
 
