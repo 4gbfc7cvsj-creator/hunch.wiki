@@ -9,7 +9,7 @@ Metal. Everything is in **Settings → Performance & Models**.
 | Slot | Used for | Notes |
 |---|---|---|
 | **Language Model** | Suggestions, autocorrect's model checks, and by default Write for me, quick replies and the dictation cleanup | The one model that stays loaded |
-| **Writing Model** | Write for me, only with **Separate writing model** on | Off by default: the Language Model already does it, so nothing extra is loaded |
+| **Writing Model** | Write for me and the dictation cleanup, only with **Separate writing model** on | Off by default: the Language Model already does it, so nothing extra is loaded |
 | **Speech to Text** | Dictation | A whisper model. Loaded when you dictate and freed after a few idle minutes |
 
 One loaded model serves typing, writing and dictation cleanup. That's deliberate: a second resident
@@ -48,6 +48,7 @@ A file with a chat template but no instruct tag counts as base: many base GGUFs 
 
 ### Adding your own models
 
+- **Delete a model** to the Trash with a swipe, a right-click or the Delete key.
 - **Add a model file…** picks any `.gguf` on disk. It can stay where it is, outside the models folder.
 - **Hugging Face search** lists GGUF repos and their files, with their quantization, and downloads
   the one you pick (the file's hash comes from the repo's LFS record).
@@ -82,7 +83,7 @@ keeps several GB of models off a small internal disk.
 
 ## Dynamic Power Mode
 
-Off by default. When it's on, Hunch switches to smaller **Efficiency** models (Language Model and
+On for new installs. When it's on, Hunch switches to smaller **Efficiency** models (Language Model and
 speech model) while the Mac is under strain, and back to your normal **Performance** picks once things
 calm down. Each signal can be turned on or off:
 
@@ -95,29 +96,52 @@ calm down. Each signal can be turned on or off:
 | Heat | the Mac's thermal state is at or above the level | Serious |
 
 New installs start with only the memory and GPU signals ticked, since most people have one model at
-first. Efficiency models default to the smallest you have downloaded; you can pick specific ones.
+first. Efficiency models default to the smallest you have downloaded; you can pick specific ones,
+including ones you haven't downloaded yet (they download when you pick them).
 Switching to Efficiency is immediate. Switching back waits until readings have stayed calm for a
 while, so a model isn't reloaded on every fluctuation. The GPU signal leaves out Hunch's own work and
 is only sampled while a model is loaded.
 
 In Efficiency, autocorrect acts as **Light** (spell checker only, no model).
 
-## Endpoints
+## Providers and online models
 
-Instead of a local file, the Language Model or the Writing Model can use a server that speaks the
-OpenAI-style API: llama.cpp's `llama-server`, LM Studio, Ollama and similar.
+Everything runs on your Mac unless you add a provider. **Settings → Performance & Models →
+Providers** holds the online services and model servers Hunch can use, each with its API key. Add one
+there, then pick it and a model wherever a model is chosen: the **Language Model**, the **Writing
+Model**, and [Macros](Macros) (Ask a model and model commands).
 
-| Field | Notes |
+| Provider | Notes |
 |---|---|
-| **Base URL** | For example `http://127.0.0.1:8080/v1`. **Only servers on this Mac** (localhost, 127.x, ::1) are accepted. |
-| **Model name** | As the server lists it. |
-| **API** | *Text completions* (`/completions`) or *Chat* (`/chat/completions`). |
-| **API key** | Optional, saved in the Keychain. |
+| **OpenAI**, **Anthropic**, **OpenRouter**, **Google Gemini**, **DeepSeek** | The address is filled in. Paste your API key; *Get a key* links to the provider's page |
+| **Custom server** | Any OpenAI-compatible server: one on this Mac (`localhost`, `127.x`, `::1`), such as llama.cpp's `llama-server`, LM Studio or Ollama, or an `https` address |
+
+- **Keys** are kept in your Mac's Keychain, one per provider, and sent only to that provider. If a
+  custom server's address changes, its key is not sent to the new address until you paste it again.
+- **Models**: adding a provider checks the connection and lists its models to pick from (refresh with
+  the arrow). If it can't list them, type the model's name.
+- **Removing a provider** deletes its key. Features and model commands using it go back to your Mac's
+  model, and its Ask a model entries are removed.
+
+### What an online model gets
+
+Only what each feature needs, with secrets removed. **Settings → Privacy & Data → Privacy** lists, for
+your current settings, every online model and what it is sent:
+
+| Feature | Sent |
+|---|---|
+| **Suggestions** (online Language Model) | The text before your cursor and the box's label or placeholder, your instructions, About me and the conversation's tone (casual or formal, read on your Mac). Never the text after the cursor, screen text, clipboard, window title, app or site name, learned words or saved sentences |
+| **Write for me and dictation cleanup** | Your instruction, the text it works on and the text before it in the box, your instructions and About me. For dictation, only what you said. Never screen text or the text after the cursor |
+| **Ask a model** | Only the prompt you type after its name, when you press Tab |
+| **Model commands** | The instruction and the text it reads, plus screen text if the command reads the screen, only when you press Tab on it |
+| **Quick replies** | Never use an online model |
+
+Apps, sites and categories set to **Local only** (Apps & Sites) never send text to an online model;
+see [Apps, Sites and Categories](Apps-Sites-and-Categories#context-and-privacy). A server on your own
+Mac counts as local for macros, but not for Local only's other features, which then use only Hunch's
+own model.
 
 Hunch frames the prompt itself, sends it, and reads the streamed answer. Redirects are refused, so
 text and keys never follow a redirect. The token count is estimated, since the server's tokenizer is
-unknown. A local endpoint makes sense for running a model too large for Hunch's own process, or to
+unknown. A server on your Mac makes sense for running a model too large for Hunch's own process, or to
 share one model with other tools.
-
-Code for remote hosts exists (HTTPS only, with every secret-looking string redacted and no screen,
-clipboard or style text sent), but it's switched off: Hunch accepts only loopback addresses.

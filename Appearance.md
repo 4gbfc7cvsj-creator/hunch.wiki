@@ -6,6 +6,8 @@
 ## Effects
 
 An effect plays once when a new suggestion appears. Typing through a suggestion never replays it.
+The effects are shown as a grid of tiles; each tile's name plays its effect, so you can compare them
+before picking one.
 
 | Effect | What it does |
 |---|---|

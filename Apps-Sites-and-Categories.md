@@ -1,8 +1,20 @@
 # Apps, Sites and Categories
 
-Hunch can behave differently in every app and website. **Settings → Apps & Sites** lists the apps and
-sites you've typed in, grouped by category. Pick one to change its settings. Use **+** to add one
-before you've typed there.
+Hunch can behave differently in every app and website. **Settings → Apps & Sites** shows the apps
+and sites you've typed in as an icon grid, with categories as folders (or as a list, if you switch
+the view). Search by name, click one to change its settings, and drag an app into a category. Use
+**+** to add an app, site or category before you've typed there. Website icons are fetched only when
+you ask for them.
+
+## New apps
+
+With **Settings → General → Add apps automatically** on (the default), apps you start typing in get
+suggestions and autocorrect at once. The first time Hunch suggests or fixes something in a new app, a
+small card at the corner of the text box offers to turn either off there, and links to the app's
+page. In a browser the card sets the browser, and its sites follow it (there's no card per site).
+
+With it off, new apps without a category start with everything off until you switch something on in
+Apps & Sites.
 
 ## How settings are layered
 
@@ -28,10 +40,13 @@ can move any app, choose **No category**, or create, rename and delete categorie
 
 | Built-in category | What it sets |
 |---|---|
-| **AI** | Instructions for writing prompts (say exactly what you want, give background, no small talk), replacing *How I write*. Write for me shape: AI prompt. Length: Long. No emoji, no personal info, chat shorthand corrected. |
-| **Work** | Instructions for writing to coworkers and clients (complete sentences, courteous, brief), replacing *How I write*. Write for me shape: Email. Length: Long. No emoji, chat shorthand corrected. |
-| **Chats** | Instructions for casual texting (short, mostly lowercase, abbreviations, little punctuation), replacing *How I write*. Chat shorthand left alone; no punctuation, capitalization or confused-word fixes. |
+| **AI** | Tone: plain and direct, no greeting or small talk. Notes: you're writing prompts for an AI model and say exactly what you want. Write for me shape: AI prompt. Length: Long. No emoji, no personal info, chat shorthand corrected. |
+| **Work** | Tone: clear and professional, complete sentences, courteous. Write for me shape: Email. Length: Long. No emoji, chat shorthand corrected. |
+| **Chats** | Tone (for chats with no clear tone of their own): friendly and natural, light punctuation. Chat shorthand left alone; no punctuation, capitalization or confused-word fixes. |
+| **Terminals** | Terminal apps. Agent prompts get the AI category's tone, notes and shape. No shell command suggestions, no autocorrect, no macros, no emoji, no personal info. Length: Long. |
 | **Private** | No learning, no screen context, no personal info, no emoji, and fixes wait for Tab (nothing is changed automatically). |
+
+The built-in tones and notes are starting points written to suit anyone; edit them to fit you.
 
 Editing a built-in category saves your version, which replaces the preset completely. Removing your
 version restores the preset. A category can turn suggestions off for its apps, but never turns them
@@ -46,10 +61,13 @@ Some apps start with rules of their own:
 - **Code editors** (Xcode, VS Code-family editors, Zed, Sublime Text, Nova, JetBrains IDEs): off
   until you turn them on. Tab is left to the editor, so **→** takes the next word. See
   [Terminals and Code Editors](Terminals-and-Code-Editors).
-- **Terminals:** on, reading only AI agent prompts and the shell prompt.
+- **Terminals:** in the Terminals category, reading only AI agent prompts (and, if you turn shell
+  commands on, the shell prompt).
 - **Mail:** Tab passes through in the header rows (To, Subject).
 - **Chromium-based apps and browsers:** Hunch asks them to turn on their accessibility tree, which they
   keep off until a screen reader asks.
+- **Google Docs and Slides:** need Docs' braille support on (Tools → Accessibility) and screen context.
+  Gmail's Smart Compose is left alone, and Sheets stays quiet while you type a formula.
 - A few apps where precise text-position queries move focus or scroll: the caret position is estimated
   from the field instead.
 
@@ -64,10 +82,11 @@ Every setting below can be set per app, site or category. *Default* follows the 
 | **Suggestions** | On or off here. |
 | **Search fields suggestions** | Block search fields here before any text is read. |
 | **Quick replies** | Allow quick replies in this app's empty fields. |
-| **Suggestion length**, **Start suggesting after** | As in General. |
+| **Suggestion length**, **Dynamic length**, **Start suggesting after** | As in Settings → Suggestions. |
 | **Accept word with**, **Accept all with** | The Shortcuts key, None, or a key recorded for this app. |
 | **Mid-sentence suggestion** | As in General. |
 | **Emoticon to emoji**, **Emoji** | `:)` conversion and `:` search. |
+| **Macros**, **Macro kinds and triggers** | Macros on or off here, single kinds off, or a kind's own trigger. See [Macros](Macros#per-app-site-and-category). |
 | **Smart quotes** | Match the field's quotes (curly or straight), or always use straight quotes (for apps that need plain ASCII). |
 | **Suggest shell commands** | Terminals only: Automatic, Always or Never. |
 | **Write for me** | The draft shape here. See [Write for Me](Write-for-Me-and-Quick-Replies#shapes). |
@@ -75,22 +94,27 @@ Every setting below can be set per app, site or category. *Default* follows the 
 ### Autocorrect
 
 **Suggest Corrections**, **Autocorrect strength**, **Apply Corrections Automatically**,
-**Auto-capitalization**, **Fix punctuation**, **Fix commonly confused words**, **Allow chat
-shorthand** and **Apply Text Replacements**. See [Autocorrect](Autocorrect).
+**Auto-capitalization**, **Fix punctuation**, **Fix commonly confused words**, **Fix quotes**,
+**Allow chat shorthand** and **Apply Text Replacements**. See [Autocorrect](Autocorrect).
 
 ### Context and privacy
 
 | Setting | Notes |
 |---|---|
+| **Local only** | Text typed here never goes to an online model or another server. Suggestions, autocorrect, Write for me, dictation cleanup and quick replies use only Hunch's own model on this Mac, and macros (Ask a model, model commands) only models on this Mac. Where no model is on this Mac, those features don't work here. |
 | **Allow screen context** | Only matters while Screen Awareness is on in general. |
 | **Learning** | Only matters while learning is on in general. |
 | **Personal info** | Your name and About me. |
 
-### Instructions
+### Tone and notes
 
-Notes for this app, site or category, sent to the model along with *How I write* ("I write to
-customers here; keep it friendly and short"). With **Replace How I write** on, they're used
-instead of *How I write*. The built-in categories do that.
+| Setting | Notes |
+|---|---|
+| **Tone** | How it should sound here when no conversation is on screen ("Clear and professional"). In a chat or an email thread, Hunch matches the conversation's own tone instead, and the [style keys](Suggestions#tone-and-styles) change it for the moment. |
+| **Notes** | What you write here and for whom: names, projects, jargon ("Here I write to clients about our mobile app"). Added to About me, Writing habits and the tone; never replaces them. |
+
+Earlier versions had one *Instructions* box that could replace *How I write*. Tone and notes now add to
+your [Writing habits](Personalization#about-me) instead.
 
 ### Appearance
 

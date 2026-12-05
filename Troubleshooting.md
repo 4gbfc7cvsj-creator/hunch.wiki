@@ -18,7 +18,12 @@
 - Some apps don't expose their text to Accessibility at all (some terminals, games, canvas-drawn
   editors). Hunch can't read them.
 - Chromium-based apps sometimes need a moment after launch before their text is readable.
-- The line may simply be too short: see **Start suggesting after**.
+- The line may simply be too short: see **Start suggesting after**. On **Auto**, the first words of a
+  line need a surer guess, so early suggestions show less often.
+- **Google Docs:** turn on braille support in Docs (**Tools → Accessibility**) and allow screen
+  context for docs.google.com.
+- The app or site may be set to **Local only** while your Language Model is an online one: there's
+  no model on your Mac to use there.
 - The model may not be confident: try a lower **Suggestion confidence**, or Off, to see whether
   anything comes through.
 
@@ -28,7 +33,10 @@
 - Some places use another key on purpose: **→** in code editors and at shell prompts, and Tab passes
   through in Mail's header rows. Check the app's **Accept word with** setting.
 - macOS's own inline predictions (Mail, Notes and other Apple apps) can overlap Hunch's. Turn off
-  **Show inline predictive text** in **System Settings → Keyboard → Text Input**.
+  **Show inline predictive text** in **System Settings → Keyboard → Text Input** (Settings → General
+  warns and links there while it's on).
+- A `/` you typed for an app's own command shows a [macro](Macros) result: press Esc, or give that
+  macro kind another trigger in Settings → Macros.
 
 ## The grey text is in the wrong place or the wrong size
 
@@ -48,15 +56,17 @@ Some apps mishandle synthetic typing. Per app, under **Apps & Sites → Insertio
 
 ## Suggestions sound wrong
 
-- Tell Hunch who you are and how you write (**Personalization → About me**). Add notes for the app or
-  category in **Apps & Sites → Instructions**.
-- Check the app's category: Chats asks for lowercase casual text, Work for formal text.
+- Tell Hunch who you are and your writing habits (**Personalization → About me**). Set the tone and
+  add notes for the app or category in **Apps & Sites → Tone and Notes**.
+- Check the app's category and its tone. In chats and email threads Hunch follows the conversation's
+  own tone; use the style keys (**⌃⌥⇧→ / ⌃⌥⇧←**) to switch to Casual or Formal for the moment.
 - A larger model helps more than any setting (see [Models and Performance](Models-and-Performance)).
 - Too much screen text can crowd out your own writing in busy chats: lower **Screen text amount**.
 
 ## Autocorrect changed a word it shouldn't have
 
-- **Backspace** right after the fix puts your word back. **⌃⇧Z** undoes older fixes.
+- A quick double **Backspace** right after the fix puts your word back. **⌃⇧Z** undoes older fixes.
+- Words inside quotation marks are left alone unless **Fix quotes** is on.
 - Undo it twice and keep your word, and Hunch learns it. Or add it under **Personalization → Learned
   data → Learned words**.
 - In chat apps, put the app in the Chats category, or turn on **Allow chat shorthand** for it.
@@ -79,7 +89,8 @@ xattr -dr com.apple.quarantine /Applications/Hunch.app
 
 ## Reporting a bug
 
-Open an issue with your macOS version, Mac model, the app you were typing in, and the Language Model.
+Check for a newer version first (**Check for Updates…** in the menu bar). Then open an issue with your
+macOS version, Mac model, the app you were typing in, and the Language Model.
 The **Diagnostic console** (Privacy & Data → Diagnostics) shows what went into a model request and what
 came out, which helps explain odd suggestions. Check what you paste from it or from the logs: they can
 contain text you typed.

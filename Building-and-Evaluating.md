@@ -47,7 +47,7 @@ swift test
 ```
 
 Most logic lives in pure modules (`HunchPolicy`, `HunchPrompt`, `HunchDecode`, `HunchText`,
-`HunchSession`, `HunchEmoji` and the `Pure` folders of the others). Their tests need no model,
+`HunchSession`, `HunchEmoji`, `HunchMacros` and the `Pure` folders of the others). Their tests need no model,
 window or permission. A few engine tests load a real model and are skipped when it isn't on disk.
 
 ### Repository layout

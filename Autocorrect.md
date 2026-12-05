@@ -11,11 +11,17 @@ Autocorrect works on its own: it runs at full quality with Suggestions switched 
 | Setting | Behavior | Default |
 |---|---|---|
 | **Suggest Corrections** | When the last word is misspelled, Hunch shows it struck through with the fix in grey. **Tab** applies the fix. | On |
-| **Apply Corrections Automatically** | Hunch fixes a misspelled word as soon as you finish it (with a space or punctuation). **Backspace** right after puts back what you typed. | On |
+| **Apply Corrections Automatically** | Hunch fixes a misspelled word as soon as you finish it (with a space or punctuation). Not in terminals or code. **Backspace** right after a fix gets your word back (see below). | On |
 
 A fixed word gets a faint underline for as long as it can still be changed.
 
 ### Undoing and catching up
+
+**Backspace right after a fix** undoes it. By default it takes a quick double Backspace: the first
+deletes a character as usual, and a second one within 0.3 seconds brings your word back, without its
+trailing space. With Strong, a triple Backspace undoes everything the last reread fixed. **Undo with
+double Backspace (test)** under **Advanced** sets that time; all the way left (*Single*), the first
+Backspace brings the word back.
 
 | Shortcut | Default | What it does |
 |---|---|---|
@@ -37,9 +43,13 @@ count.
 | **Balanced** (default) | Spelling fixes, with the model choosing between likely words and catching slips that are real words ("form" for "from"). |
 | **Strong** | Everything in Balanced. When you pause, the model also rereads the sentence you're writing and fixes missing or doubled words and grammar slips, keeping your wording. |
 
-**Reread after a pause of** sets how long Strong waits (0.5–3 s). Finishing a sentence starts a reread
-right away. Strong needs **Apply Corrections Automatically**, since the reread changes text by
-itself. Without it, Strong acts as Balanced.
+**Reread after a pause of** (under Advanced) sets how long Strong waits (0.5–3 s). Finishing a
+sentence starts a reread right away. Strong needs **Apply Corrections Automatically**, since the
+reread changes text by itself. Without it, Strong acts as Balanced.
+
+Strong keeps checking a misspelled word you left behind until it's fixed, and shows a fix as one
+correction even when the reread changed several words. It never adds brackets or quotes, and once
+you put a word back it leaves that word alone.
 
 In [Dynamic Power Mode](Models-and-Performance#dynamic-power-mode)'s Efficiency state, autocorrect
 acts as Light.
@@ -52,9 +62,10 @@ acts as Light.
 | **Fix punctuation** | Missing apostrophes ("dont" → "don't"), a space before punctuation, no space after a full stop, doubled spaces | On (off in Chats) |
 | **Fix commonly confused words** | their/there/they're, your/you're, its/it's, then/than and a few more, only when the sentence clearly calls for the other word | On (off in Chats) |
 | **Allow chat shorthand** | Leaves "u", "thx", "idk", "gonna" as typed where the app allows it (on in Chats). Off: shorthand is corrected everywhere. | On |
+| **Fix quotes** | Corrects words inside quotation marks too. Off: quoted text stays exactly as you typed it, since it's often a name, a title or someone else's words. | Off |
 
-Per app, site or category you can also change the strength, both fix modes, and **Apply Text
-Replacements**: Hunch types your macOS Text Replacements in apps that don't apply them
+Per app, site or category you can also change the strength, both fix modes, each customization
+(Fix quotes included) and **Apply Text Replacements**: Hunch types your macOS Text Replacements in apps that don't apply them
 themselves. Your replacement shortcuts are never treated as typos. See
 [Apps, Sites and Categories](Apps-Sites-and-Categories).
 
@@ -62,6 +73,7 @@ themselves. Your replacement shortcuts are never treated as typos. See
 
 - Code and terminals: no capital or punctuation fixes in code buffers and shell commands.
 - Web addresses, email addresses, file paths, @mentions, #tags and secret-looking tokens.
+- Text inside quotation marks, unless **Fix quotes** is on.
 - Words you added or Hunch learned (**Settings → Personalization → Learned data → Learned words**).
 - Text you didn't just type: fixes only look at the words you're typing now. The Strong reread looks
   only at sentences of the paragraph you're in that it hasn't checked yet.

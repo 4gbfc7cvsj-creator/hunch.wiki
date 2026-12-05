@@ -2,8 +2,8 @@
 
 Dictate into any text field. Hunch transcribes on your Mac with whisper.cpp, then has the language
 model clean up the transcript: it drops the ums and false starts, follows "no wait, make that…",
-adds punctuation, and fits the text to the app you're in. Settings are in **Settings → General →
-Dictation**, and the shortcut is under **Settings → Shortcuts**.
+adds punctuation, and fits the text to the app you're in. Settings are in **Settings → Dictation**, and the
+shortcut is under **Settings → Shortcuts**.
 
 ## Using it
 
@@ -89,7 +89,10 @@ is off for the app.
 5. **Insert.** The text goes in at the cursor, the pop-in effect plays, and Polish is offered.
 
 The speech model is freed after a few idle minutes. The language model is the same one suggestions
-use, so dictation adds no second resident LLM.
+use, so dictation adds no second resident LLM. If you pick an online
+[provider](Models-and-Performance#providers-and-online-models) for Write for me, the cleanup uses it
+too and sends only what you said, plus your instructions and About me; apps set to Local only keep
+the cleanup on your Mac.
 
 The **Dictation Cleanup Context** section under Personalization holds testing switches. Each turns
 one context source of the cleanup prompt on or off, for comparing quality and speed. **Privacy & Data

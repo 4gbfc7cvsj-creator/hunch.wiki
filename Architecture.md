@@ -25,13 +25,14 @@ no model, window or permission involved.
 | **HunchLlama** | I/O | llama.cpp runtime: the generation thread, model host, sessions, KV cache and checkpoints |
 | **HunchWhisper** | I/O | whisper.cpp speech to text |
 | **HunchEngine** | I/O | The local completion engine, writer and rewriter, the result cache |
-| **HunchEndpoint** | I/O | The local HTTP endpoint engine (OpenAI-style streaming) |
+| **HunchEndpoint** | I/O | The HTTP engine for providers and model servers (OpenAI-style streaming), and what may be sent to an online one |
 | **HunchFocus** | I/O | Accessibility: focus tracking, reading fields, caret geometry, terminals, editors |
 | **HunchInput** | I/O | Keyboard event taps, the acceptance arbiter, text insertion, the pasteboard |
 | **HunchOverlay** | I/O | The ghost window, effects, the Write for me panel, quick replies bubble, dictation pill |
 | **HunchScreen** | I/O | Screen capture, OCR, chat layout analysis, text calibration |
 | **HunchHistory** | I/O | Learning: outcome tracking, vocabulary, phrases, style sentences, the encrypted store |
 | **HunchEmoji** | pure | `:` emoji search and emoticons |
+| **HunchMacros** | pure | [Macros](Macros): finding a trigger before the caret, math, unit conversion, dates, the pick list |
 | **HunchShell** | I/O | Shell history, command checks, the login shell's environment |
 | **HunchSettingsStore** | I/O | `settings.json`, file watching, the Settings search index |
 | **HunchApp** | app | AppDelegate, the coordinators that wire everything, Settings, onboarding, dictation |
@@ -62,7 +63,7 @@ of stale work.
    background when only a word or two remain.
 4. **The request.** Otherwise the coordinator builds a request with a new ID, which supersedes the
    older ones. It waits *Wait for pause* if set, then asks the engine router: the result cache first,
-   then the local engine or an endpoint.
+   then the local engine or a provider's model.
 5. **Generation.** On the executor: frame the prompt, tokenize, reuse as much of the KV cache as still
    matches, run the constrained search. Partial results stream back with the request ID.
 6. **Checks.** The post-processor accepts or suppresses the result (and says why). The coordinator

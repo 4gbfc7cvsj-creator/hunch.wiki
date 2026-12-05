@@ -4,11 +4,25 @@ Hunch reads what you type in every app, so it has to be careful with it. This pa
 reads, what it keeps, where it keeps it, and how to delete it. **Settings → Privacy & Data → Privacy**
 shows a live summary of what is currently stored, based on your settings.
 
-## Nothing leaves your Mac
+## What leaves your Mac
 
-- Models run locally. No account, no cloud, no telemetry, no analytics.
-- The only network traffic is model downloads from `huggingface.co`, which you start yourself.
-- [Endpoints](Models-and-Performance#endpoints) are limited to servers on your own Mac.
+By default, nothing you type or say leaves your Mac. Suggestions, Write for me, quick replies and
+dictation run on your Mac. No account, no telemetry, no analytics. The only network traffic is:
+
+- **Model downloads** from `huggingface.co`, only when you download or search for a model.
+- **Update checks** to GitHub, when you click **Check for Updates…** or once a day with **Check for
+  updates automatically** on (off by default). Nothing about you or your text is sent.
+- **Online models you set up yourself.** If you add a
+  [provider](Models-and-Performance#providers-and-online-models) (OpenAI, Anthropic and others, or a
+  server of your own) and pick it for a feature or a macro, that feature sends it only what it needs,
+  with secrets removed. The table on that page lists exactly what each feature sends; screen text goes
+  only to a model command you set to read the screen. Quick replies never use an online model. API keys
+  are kept in your Keychain and sent only to their own service.
+- **Local only**, per app, site or category in Apps & Sites, keeps that place's text on your Mac
+  even when a feature uses an online model elsewhere.
+
+**Settings → Privacy & Data → Privacy** lists what leaves your Mac with your current settings: nothing,
+or each online model and what it is sent.
 
 ## What Hunch never reads
 
@@ -45,7 +59,7 @@ Password managers are treated as sensitive and off by a built-in rule.
 
 ### Secret redaction
 
-Before any surrounding text reaches the model, your saved history, or an endpoint, Hunch redacts
+Before any surrounding text reaches the model, your saved history, or an online model, Hunch redacts
 secret-looking strings: API keys of common services, JWTs, PEM private keys, credentials in URLs,
 `password=` or `token:` pairs, long environment assignments, IBAN-like numbers and signed-URL
 signatures. The few words right at your cursor are kept as typed, so the suggestion can continue
@@ -57,8 +71,8 @@ All in `~/Library/Application Support/Hunch` unless noted:
 
 | File | What's in it |
 |---|---|
-| `settings.json` | Your settings, including About me and How I write |
-| `app-policies.json` | Per-app, per-site and per-category settings |
+| `settings.json` | Your settings, including About me, Writing habits, snippets and model commands |
+| `app-policies.json` | Per-app, per-site and per-category settings, including tones and notes |
 | `places.json` | The apps and sites you typed in (names and addresses only), for the Apps & Sites list |
 | `history.bin` | Learned words, phrases, saved sentences, learned replies, often-mistyped words. **AES-GCM encrypted** |
 | `history.key` | The key for `history.bin`. Private to your account and excluded from backups |
@@ -69,7 +83,8 @@ All in `~/Library/Application Support/Hunch` unless noted:
 | your models folder | The model files |
 
 Nothing in that list stores what you typed, except the learned data (encrypted, and only with learning
-on), the dictation fixes, and the text you wrote yourself in About me and How I write.
+on), the dictation fixes, and the text you wrote yourself (About me, Writing habits, tones, notes,
+snippets). API keys for online providers are in your Keychain, not in these files.
 
 ### Why the key isn't in the Keychain
 

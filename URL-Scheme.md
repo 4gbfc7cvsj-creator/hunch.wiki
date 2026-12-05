@@ -29,16 +29,16 @@ one setting back to Default.
 
 ## setOverride fields
 
-Only switches and choices from a short list can be set by link. Free text (instructions, category
-names), numbers and key combinations stay in Settings.
+Only switches and choices from a short list can be set by link. Free text (tone, notes, category
+names), numbers, Dynamic length, *Start suggesting after* and key combinations stay in Settings.
 
 | Kind | Fields |
 |---|---|
-| On/off | `enabled`, `midLineEnabled`, `screenContextAllowed`, `learningAllowed`, `personalInfoAllowed`, `instructionsReplaceGlobal`, `autocorrectEnabled`, `fixAutomaticallyAllowed`, `autoCapitalizationAllowed`, `fixesPunctuation`, `fixConfusedWordsAllowed`, `leavesChatShorthand`, `appliesTextReplacements`, `emoticonEmojiEnabled`, `emojiSearchEnabled`, `smartQuotesEnabled`, `excludeSearchFields`, `suggestedRepliesAllowed`, `nonBreakingSpaces`, `spaceAsKeyEvent`, `backspaceAfterPaste`, `greySuggestionColorEnabled`, `omitSurfaceContext`, `wakeChromiumAX`, `tabAcceptEnabled` |
+| On/off | `enabled`, `midLineEnabled`, `screenContextAllowed`, `learningAllowed`, `personalInfoAllowed`, `autocorrectEnabled`, `fixAutomaticallyAllowed`, `autoCapitalizationAllowed`, `fixesPunctuation`, `fixConfusedWordsAllowed`, `fixesQuotes`, `leavesChatShorthand`, `appliesTextReplacements`, `emoticonEmojiEnabled`, `emojiSearchEnabled`, `macrosEnabled`, `smartQuotesEnabled`, `excludeSearchFields`, `suggestedRepliesAllowed`, `nonBreakingSpaces`, `spaceAsKeyEvent`, `backspaceAfterPaste`, `greySuggestionColorEnabled`, `omitSurfaceContext`, `wakeChromiumAX`, `tabAcceptEnabled` |
 | `secureExcluded` | Can only be turned **on**. A link can never lift an app's sensitive marking |
 | `insertion` | `unicodeEvents`, `paste`, `pasteMatchStyle` |
 | `overlay` | `automatic`, `inline`, `card`, `mirror` |
-| `engineOverride` | `local`, `endpoint` |
+| `engineOverride` | `local` turns on [Local only](Apps-Sites-and-Categories#context-and-privacy); `default` turns it back off |
 | `autocorrectStrength` | `light`, `balanced`, `strong` |
 | `length` | `short`, `medium`, `long`, `veryLong`, `ultra` |
 | `shellCommandMode` | `automatic`, `always`, `never` |
@@ -61,8 +61,8 @@ open "hunch://setOverride?domain=*.example.com&enabled=off"
 
 | Parameter | Meaning |
 |---|---|
-| `pane=` | A pane: `general`, `personalization`, `autocorrect`, `appearance`, `shortcuts`, `model`, `privacy`, `apps`, `about` |
-| `setting=` | A setting's search anchor, such as `general.length` or `autocorrect.strength`. It opens that setting's pane, then scrolls to and highlights the row |
+| `pane=` | A pane: `general`, `suggestions`, `dictation`, `autocorrect`, `macros`, `personalization`, `appearance`, `apps`, `shortcuts`, `model`, `privacy` |
+| `setting=` | A setting's search anchor, such as `suggestions.length` or `autocorrect.strength` (older anchors such as `general.length` still work). It opens that setting's pane, then scrolls to and highlights the row |
 | `select=` / `category=` | An app (bundle ID), site or category to select on the Apps pane |
 | `search=` | Text to type into the Settings search |
 

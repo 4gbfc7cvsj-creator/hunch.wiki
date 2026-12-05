@@ -10,8 +10,8 @@ for single apps and sites. Everything stays on your Mac.
 |---|---|
 | **Personal info** | Lets the model know your Mac account's full name and your *About me* text. It helps with sign-offs, introductions and "I am a…". Turn it off for single apps or sites in **Apps & Sites**. |
 | **About me** | Who you are: your role, where you work or study, the people and projects you often write about. |
-| **How I write** | Your style: tone, sentence length, the languages you mix, words you like or avoid. It applies everywhere. Apps, sites and categories can add notes of their own or replace it (see [Apps, Sites and Categories](Apps-Sites-and-Categories#instructions)). |
-| **Suggestion styles** | Named styles you can switch to on the fly. See [Suggestions](Suggestions#suggestion-styles). |
+| **Writing habits** | Habits that hold wherever you write: spelling (British or American), the languages you mix, punctuation, words you like or avoid. Always used, and never replaced. Leave tone out: Hunch matches each conversation's tone, and apps, sites and categories set their own (see [Apps, Sites and Categories](Apps-Sites-and-Categories#tone-and-notes)). Earlier versions called this *How I write*. |
+| **Suggestion styles** | Auto, Casual, Formal and your own, to switch to on the fly. See [Suggestions](Suggestions#tone-and-styles). |
 
 Why it matters: a small model that doesn't know who's writing has to guess at "I am a…", "Best,"
 and "We met at…". Without a real answer it tends to guess something generic, or something that
@@ -24,7 +24,6 @@ sounds like an AI talking about itself.
 | **Window title** | The window title: a chat's name, an email subject, a document name. The app's name and, in browsers, the website are always used. The title is more specific and more private. | On |
 | **Recent clipboard** | Plain text you copied in the last 5 minutes. | On |
 | **Screen Awareness** | Text on screen near the cursor: the message you're answering, the email thread, the page. Needs Screen Recording. | On |
-| **Screen text amount** | How much screen text a suggestion may use (300–3,500 tokens), nearest to the cursor first. More helps when the whole window is one topic; less keeps busy chats from crowding out your own writing. | |
 | **Learn words and phrases** | Learning from your writing (below). | On |
 | **Personalize word choice** | How strongly learned words and phrases steer suggestions. | |
 | **Learn writing style** | Shows the model two of your saved sentences that fit what you're writing, so suggestions sound like you. | On |
@@ -44,7 +43,19 @@ throws the image away at once. What's left is cleaned up before it goes into a p
   fingerprint of the avatar and the name beside it, never the picture or your messages.
 - **Secrets:** one-time codes, card numbers, API keys, tokens, `password=` pairs and long random
   strings are removed. Web addresses are removed as well.
-- **Nearest first:** lines closest to the cursor are kept first, up to *Screen text amount*.
+- **Interface lines:** lines an app keeps showing next to the text box (a model picker, "… has
+  notifications silenced") are learned and left out. A line is learned only when it stays put while
+  the messages above it change, so your own sign-offs aren't. Review or delete them in **Learned
+  data → Learned interface text**.
+- **Speakers:** each speaker is named once per turn, and no suggestion starts with a *Me:* or
+  *Them:* label copied from the screen.
+- **Tone:** whether the conversation is casual or formal is read here too, on your Mac, so suggestions
+  and drafts match it.
+- **Nearest first:** lines closest to the cursor are kept first, up to *Screen text amount*
+  (**Settings → Suggestions → Advanced**; 500 tokens on new installs). More helps when the whole
+  window is one topic; less keeps busy chats from crowding out your own writing.
+- **Only what changed:** when nothing on screen really changed, the excerpt stays the same, so less
+  has to be read again and suggestions come faster in busy windows.
 
 The excerpt is kept in memory for the current field only, and captured at most once every few
 seconds. Turn it off per app or site with **Apps & Sites → Allow screen context**. The built-in
@@ -94,8 +105,8 @@ Nothing is learned from password fields, during Secure Input, or in apps where l
   learning or suggesting it; the decoder then steers away from it. Words you kept over fixes that look
   like your own typos ("stil" for "still") are blocked as *potential typo*. Unblock one if it's a
   real word.
-- **Often mistyped**, **Learned replies**, **Learned dictation fixes**, **Chat avatars** and **Saved
-  sentences**, each with its own list and delete buttons.
+- **Often mistyped**, **Learned replies**, **Learned dictation fixes**, **Chat avatars**, **Learned
+  interface text** and **Saved sentences**, each with its own list and delete buttons.
 - **Delete Everything Learned…** removes the encrypted history file and its key, and the saved chat
   avatars. It can't be undone.
 

@@ -8,6 +8,7 @@
 - [Autocorrect](Autocorrect)
 - [Write for Me and Quick Replies](Write-for-Me-and-Quick-Replies)
 - [Dictation](Dictation)
+- [Macros](Macros)
 - [Personalization](Personalization)
 - [Apps, Sites and Categories](Apps-Sites-and-Categories)
 - [Terminals and Code Editors](Terminals-and-Code-Editors)

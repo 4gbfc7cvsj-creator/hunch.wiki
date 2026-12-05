@@ -32,7 +32,17 @@ Per app or site, **Apps & Sites** can set its own accept keys, or none. Built-in
 | Apply a shown fix | **Tab** | A struck-through fix is showing |
 | Undo a fix | **⌃⇧Z** | A fix is still in the field. Press again for older fixes |
 | Fix a missed word | **⌥Tab** | A fix was shown and you typed past it |
-| Undo an automatic fix | **Backspace** | Right after the fix |
+| Undo an automatic fix | **Backspace** twice, quickly (once if set to Single) | Right after the fix. With Strong, three times undoes the whole reread |
+
+## Macros and pick lists
+
+| Action | Key | Taken when |
+|---|---|---|
+| Put in a macro's result | **Tab** | A [macro](Macros) result is showing |
+| Hide a macro's result | **Esc** | A macro result is showing |
+| Move through a pick list | **↑ / ↓** | The emoji (`:`) or macro (`/`) list is open |
+| Put in the highlighted entry | **Tab** | A pick list is open |
+| Close the pick list | **Esc** | A pick list is open |
 
 ## Writing and dictation
 

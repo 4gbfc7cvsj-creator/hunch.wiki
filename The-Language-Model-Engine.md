@@ -20,9 +20,11 @@ chat template, and the file name as a tie-breaker) to pick one of two framings.
 
 The prompt is a chat in the model's own template:
 
-1. **User turn:** a short instruction, then the writer's own notes (How I write, the app's
-   instructions, About me, and learned words that fit right now), then reference text (screen,
-   clipboard, text after the cursor, style examples) labeled as reference not to copy.
+1. **User turn:** a short instruction, then the writer's own notes (Writing habits, the tone, the
+   app's notes, About me, and learned words that fit right now), then reference text (screen,
+   clipboard, text after the cursor, style examples) labeled as reference not to copy. The tone is the
+   conversation's own when one is on screen (read on your Mac as casual or formal), else the app's,
+   site's or category's, or the style you picked with the style keys.
 2. **Turn close.**
 3. **Model turn, opened and left open**, with reasoning switched off where the family has a switch.
 4. **Your text, as the start of the model's own reply.**

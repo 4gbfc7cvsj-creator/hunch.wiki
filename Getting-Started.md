@@ -43,15 +43,22 @@ and asks again.
 
 ## The welcome tour
 
-The tour opens on first launch. It has two parts:
+The tour opens on first launch and starts with a choice:
 
-1. **Setup:** permissions, and whether Hunch opens at login.
-2. **Features:** short practice fields for suggestions, quick replies, autocorrect, Write for me and
-   dictation, then a choice of appearance and a page to tell Hunch about yourself (see
-   [Personalization](Personalization)).
+- **Quick Start** downloads the recommended models for your Mac and sets Hunch up in three short
+  steps: a short intro, permissions, and a last page with the keys for taking suggestions and starting
+  dictation and an **Open at login** switch. The first page says which models it downloads and how
+  big they are.
+- **Custom Setup** is the full tour:
+  1. **Setup:** the models to download, a short intro, permissions, and whether Hunch opens at login.
+  2. **Features:** short practice fields for suggestions, quick replies, autocorrect, Write for me and
+     dictation, then a choice of appearance and a page to tell Hunch about yourself (see
+     [Personalization](Personalization)).
 
-During the tour Hunch recommends a Language Model for your Mac's memory and downloads it into your
-models folder. You can reopen the tour any time from **Settings → General → Welcome tour**.
+Either way Hunch recommends a Language Model for your Mac's memory (see
+[Models and Performance](Models-and-Performance#which-model-to-pick)) and downloads it into your
+models folder. You can reopen the tour any time from **Settings → General → Welcome tour**; it starts
+again at the Quick Start / Custom Setup choice.
 
 ## The menu bar
 
@@ -61,6 +68,7 @@ Hunch lives in the menu bar (the cat icon by default; you can change it under
 - **Hunch: On**: the global switch. While it's off, Hunch reads nothing.
 - **Language Model** and **Speech to Text**: switch between the models you have downloaded.
 - **Unload Model Now**: frees the model's memory right away. The next suggestion loads it again.
+- **Check for Updates…**
 - **Paste Last Dictation** and **Paste Last Raw Transcript**, for when a dictation landed in the wrong
   place.
 - **Settings…**
@@ -74,13 +82,26 @@ missing, or the models drive is disconnected.
   **Tab** to take one word, or keep typing to ignore it.
 - Press **⇧Tab** with a rough note in a field to open [Write for me](Write-for-Me-and-Quick-Replies).
 - Press **⌘⇧'** to [dictate](Dictation) (tap to start and stop, or hold to talk).
-- Open **Settings → Apps & Sites** to turn Hunch off in an app, or tune it per app (see
-  [Apps, Sites and Categories](Apps-Sites-and-Categories)).
+- Type **/5*12** and press **Tab** to try a [macro](Macros).
+- The first time Hunch suggests or fixes something in a new app, a small card at the corner of the
+  text box offers to turn suggestions or autocorrect off there. In a browser the card sets the browser,
+  and its sites follow. Open **Settings → Apps & Sites** to change an app later, or tune it per app
+  (see [Apps, Sites and Categories](Apps-Sites-and-Categories)).
+
+Apple's own apps (Mail, Notes) may show macOS's inline predictions too, which can overlap Hunch's.
+**Settings → General** warns when they're on and links to **Keyboard → Text Input → Show inline
+predictive text**, where you can turn them off.
 
 ## Updating
 
-Download the new DMG and drag Hunch over the old copy. Settings, learned data and permissions stay.
-Hunch doesn't check for updates itself; watch the repository's Releases page.
+**Check for Updates…** in the menu bar or in **Settings → General → Updates** asks GitHub for the
+newest release. **Check for updates automatically** (off by default) does that once a day and tells
+you when a new version is out. The request carries nothing about you or your writing, and installing
+always waits for you.
+
+To update, download the new DMG and drag Hunch over the old copy. Settings, learned data and
+permissions stay. The first time Settings opens after an update, a **What's new** sheet sums up the
+changes; the full list is on [Updates](Updates).
 
 ## Uninstalling
 
