@@ -1,5 +1,13 @@
 What changed in each version of Hunch, newest first.
 
+## 1.0.7 (2026-12-08)
+
+- **14 more providers** to choose from in Settings → Performance & Models → Providers: xAI (Grok), Mistral, Groq, Together AI, Fireworks AI, Perplexity, Cerebras, Cohere, Moonshot (Kimi), Alibaba Qwen, Z.ai (GLM), MiniMax, Hugging Face and NVIDIA NIM.
+- **Faster dictation clean-up**: Hunch reads the clean-up instructions while you speak and writes the result several words at a time.
+- In casual chats, suggestions use **your own chat shorthand**; in formal conversations, shorthand is corrected instead.
+- What you're typing now counts toward the **tone** Hunch reads for a chat or email.
+- Fixed a crash when a chat avatar was cut off at the edge of the screen capture, and Discord avatars are learned more reliably.
+
 ## 1.0.6 (2026-12-05)
 
 - **Macros** (Settings → Macros): type a trigger and a macro in any text box, and Tab puts the result in. Math (/5*12, /200+10%), units (/10km to mi), dates (/tmrw, /today mmdd), your own snippets (/sig, with {date}, {clipboard} and {cursor}), model commands that rework the text before them (/fix), and Ask a model (/claude what's…). Each kind has its own switch and trigger, in general or per app, site and category, and macros work with Suggestions off.

@@ -113,7 +113,7 @@ Model**, and [Macros](Macros) (Ask a model and model commands).
 
 | Provider | Notes |
 |---|---|
-| **OpenAI**, **Anthropic**, **OpenRouter**, **Google Gemini**, **DeepSeek** | The address is filled in. Paste your API key; *Get a key* links to the provider's page |
+| **OpenAI**, **Anthropic**, **OpenRouter**, **Google Gemini**, **DeepSeek**, **xAI (Grok)**, **Mistral**, **Groq**, **Together AI**, **Fireworks AI**, **Perplexity**, **Cerebras**, **Cohere**, **Moonshot (Kimi)**, **Alibaba Qwen**, **Z.ai (GLM)**, **MiniMax**, **Hugging Face**, **NVIDIA NIM** | The address is filled in. Paste your API key; *Get a key* links to the provider's page |
 | **Custom server** | Any OpenAI-compatible server: one on this Mac (`localhost`, `127.x`, `::1`), such as llama.cpp's `llama-server`, LM Studio or Ollama, or an `https` address |
 
 - **Keys** are kept in your Mac's Keychain, one per provider, and sent only to that provider. If a
