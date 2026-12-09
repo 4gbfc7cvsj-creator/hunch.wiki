@@ -1,5 +1,13 @@
 What changed in each version of Hunch, newest first.
 
+## 1.0.8 (2026-12-08)
+
+- **Undo a fix your way**: choose Backspace (the first press brings your word back) or Double Backspace in Settings → Autocorrect → Advanced. Backspace only undoes the fix in the word you just typed; Command-Z steps back through earlier fixes.
+- The lines under fixed words **no longer flicker** while you keep typing.
+- Strong autocorrect **leaves the end of what you're typing alone**: no full stop added and no comma turned into one while you're mid-sentence.
+- Strong autocorrect never adds or removes a **"not"** ("doesnt" stays a "doesnt", never a "does").
+- **Anthropic and Moonshot (Kimi)** models work for suggestions, and Ask a model allows longer answers.
+
 ## 1.0.7 (2026-12-08)
 
 - **14 more providers** to choose from in Settings → Performance & Models → Providers: xAI (Grok), Mistral, Groq, Together AI, Fireworks AI, Perplexity, Cerebras, Cohere, Moonshot (Kimi), Alibaba Qwen, Z.ai (GLM), MiniMax, Hugging Face and NVIDIA NIM.
