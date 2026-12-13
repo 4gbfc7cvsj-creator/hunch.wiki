@@ -1,5 +1,13 @@
 What changed in each version of Hunch, newest first.
 
+## 1.0.9 (2026-12-13)
+
+- **Online macros**: type `/gif` and a few words to pick a GIF, convert currencies along with units, get synonyms and antonyms with `/syn` and `/ant`, and make map links with `/map`.
+- **Dictation** writes chats the way you type them, and a dictation that starts with a macro keyword runs that macro.
+- **Discord**: suggestions sit on the right line of multi-line messages and stay exact near the line end; quick replies line up with the message box, use its colors and skip your own last message.
+- **Autocorrect**: Command-Z reaches the newest fix even after a few more letters; deleting a fix and typing the word back stops that fix everywhere; lowercase names and capitals like "Monday" or "iPhone" are kept.
+- The recommended model now depends on memory: E2B for Macs with 16–23 GB, E4B from 24 GB.
+
 ## 1.0.8 (2026-12-08)
 
 - **Undo a fix your way**: choose Backspace (the first press brings your word back) or Double Backspace in Settings → Autocorrect → Advanced. Backspace only undoes the fix in the word you just typed; Command-Z steps back through earlier fixes.
