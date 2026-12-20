@@ -1,5 +1,14 @@
 What changed in each version of Hunch, newest first.
 
+## 1.1.0 (2026-12-20)
+
+- **Voice conversation** (experimental): Hunch reads chat replies aloud and you answer by voice. A glow along the chat box shows when it's listening, long replies are summarized ("read it all" reads the whole thing), and the pause before it sends is adjustable.
+- **Dictation** shows your words as you speak, in a box over the text field, then puts the cleaned text in with one paste. Optional rough words appear right away from macOS's on-device recognizer. Mid-sentence dictation gets the spacing and capitals right, and autocorrect stays out of the way while you dictate.
+- **Screen context** now reads Messages, Slack, Mail replies and web pages through Accessibility.
+- **Quick replies** are shorter, answer the end of the message, skip exchanges that are already wrapped up, and step aside during dictation or voice conversation.
+- **Autocorrect** never turns a name or place into another word, or a "not" word into its opposite, and leaves alone names from the window title and the senders of messages. Command-Z steps back more reliably.
+- **Suggestions** aren't offered at links, emails, file paths or code, and a suggestion you're reading isn't swapped out when a new message arrives.
+
 ## 1.0.9 (2026-12-13)
 
 - **Online macros**: type `/gif` and a few words to pick a GIF, convert currencies along with units, get synonyms and antonyms with `/syn` and `/ant`, and make map links with `/map`.
